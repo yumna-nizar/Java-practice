@@ -11,10 +11,12 @@ public class CopyFIleContents {
             FileOutputStream fos=new FileOutputStream("src\\fileoperations\\sentencecopy.txt"))
         {
             int data;
+            long time=System.nanoTime();
             while((data= fis.read())!=-1)
             {
                 fos.write(data);
             }
+            System.out.println((System.nanoTime()-time)/1000000000);
 
         }catch (FileNotFoundException fnf)
         {
