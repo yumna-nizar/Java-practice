@@ -28,7 +28,7 @@ public class MTUsingSingleAccount {
 class BankAccount
 {
     int Amount=10000;
-   synchronized public void withdraw(int withdrawAmount,String Username)
+    public void withdraw(int withdrawAmount,String Username)
     {
         try{                                                  // }
             System.out.println("talking to cashier");         // }
@@ -38,7 +38,9 @@ class BankAccount
             System.out.println(e.getMessage());               // }
         }                                                     // }
 
-
+//synchronizing only the crucial block which modifies the shared data(Amount)
+        synchronized (this)
+        {
             if(Amount>=withdrawAmount)
             {
                 Amount-=withdrawAmount;
@@ -48,22 +50,29 @@ class BankAccount
             else {
                 System.out.println("there is no enough balance for "+Username);
             }
+        }
+
 
 
     }
-  synchronized public void Deposit(int depositAmount,String Username)
+  public void Deposit(int depositAmount,String Username)
     {
         try{                                                  // }
             System.out.println("talking to cashier");         // }
-            Thread.sleep(5000);                        // }
+            Thread.sleep(5000);                          // }
         }catch(InterruptedException e)                        // }  added these lines to just  make understand difference
         {                                                     // }  between synchronizing a method and sycnchronizing only the block
             System.out.println(e.getMessage());               // }
         }                                                     // }
+//synchronizing only the crucial block which modifies the shared data(Amount)
 
+        synchronized (this)
+        {
             System.out.println(Amount + " depostid by " + Username);
             Amount += depositAmount;
             System.out.println(Amount + " is the balance");
+        }
+
 
     }
 }
