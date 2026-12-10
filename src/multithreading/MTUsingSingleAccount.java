@@ -10,6 +10,16 @@ public class MTUsingSingleAccount {
         thread1.start();
         thread2.start();
         thread3.start();
+        try {
+          thread1.join();
+          thread2.join();
+          thread3.join();
+
+        }catch(InterruptedException e)
+        {
+            System.out.println(e.getMessage());
+        }
+
         System.out.println("final account balance: "+ac.Amount);
 
     }
@@ -18,7 +28,7 @@ public class MTUsingSingleAccount {
 class BankAccount
 {
     int Amount=10000;
-    public void withdraw(int withdrawAmount,String Username)
+    synchronized public void withdraw(int withdrawAmount,String Username)
     {
         if(Amount>=withdrawAmount)
         {
@@ -30,7 +40,7 @@ class BankAccount
             System.out.println("there is no enough balance for "+Username);
         }
     }
-    public void Deposit(int depositAmount,String Username)
+   synchronized public void Deposit(int depositAmount,String Username)
     {
         System.out.println(Amount+" depostid by "+Username);
         Amount+=depositAmount;
