@@ -28,23 +28,43 @@ public class MTUsingSingleAccount {
 class BankAccount
 {
     int Amount=10000;
-    synchronized public void withdraw(int withdrawAmount,String Username)
+   synchronized public void withdraw(int withdrawAmount,String Username)
     {
-        if(Amount>=withdrawAmount)
-        {
-            Amount-=withdrawAmount;
-            System.out.println(withdrawAmount+" amount withdrawed by "+Username);
-            System.out.println(Amount+" is the balance");
-        }
-        else {
-            System.out.println("there is no enough balance for "+Username);
-        }
+        try{                                                  // }
+            System.out.println("talking to cashier");         // }
+            Thread.sleep(5000);                        // }
+        }catch(InterruptedException e)                        // }  added these lines to just  make understand difference
+        {                                                     // }  between synchrozing a method and sycnchronzing only the block
+            System.out.println(e.getMessage());               // }
+        }                                                     // }
+
+
+            if(Amount>=withdrawAmount)
+            {
+                Amount-=withdrawAmount;
+                System.out.println(withdrawAmount+" amount withdrawed by "+Username);
+                System.out.println(Amount+" is the balance");
+            }
+            else {
+                System.out.println("there is no enough balance for "+Username);
+            }
+
+
     }
-   synchronized public void Deposit(int depositAmount,String Username)
+  synchronized public void Deposit(int depositAmount,String Username)
     {
-        System.out.println(Amount+" depostid by "+Username);
-        Amount+=depositAmount;
-        System.out.println(Amount+" is the balance");
+        try{                                                  // }
+            System.out.println("talking to cashier");         // }
+            Thread.sleep(5000);                        // }
+        }catch(InterruptedException e)                        // }  added these lines to just  make understand difference
+        {                                                     // }  between synchronizing a method and sycnchronizing only the block
+            System.out.println(e.getMessage());               // }
+        }                                                     // }
+
+            System.out.println(Amount + " depostid by " + Username);
+            Amount += depositAmount;
+            System.out.println(Amount + " is the balance");
+
     }
 }
 
